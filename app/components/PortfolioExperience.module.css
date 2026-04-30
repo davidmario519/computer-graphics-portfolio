@@ -1,0 +1,251 @@
+.shell {
+  position: relative;
+  min-height: 100dvh;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(255, 176, 0, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 176, 0, 0.018) 1px, transparent 1px),
+    #0a0a0a;
+  background-size: 28px 28px;
+  color: var(--foreground);
+  cursor: none;
+}
+
+.shell::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(circle at 50% 42%, rgba(122, 85, 0, 0.14), transparent 36%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 4px);
+  mix-blend-mode: screen;
+}
+
+.header {
+  position: fixed;
+  z-index: 20;
+  top: 24px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--foreground);
+  font-size: 13px;
+}
+
+.brand,
+.langToggle a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand:hover,
+.langToggle a:hover {
+  color: var(--accent);
+}
+
+.langToggle {
+  display: flex;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.activeLang {
+  color: var(--accent) !important;
+}
+
+.canvasWrap {
+  position: absolute;
+  inset: 0;
+}
+
+.nodeHtml {
+  pointer-events: auto;
+  user-select: none;
+}
+
+.nodeLabel {
+  display: grid;
+  width: 132px;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  font-size: 10px;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  cursor: none;
+}
+
+.nodeLabelActive {
+  color: var(--accent);
+}
+
+.nodeLabelComplete {
+  color: var(--complete);
+}
+
+.nodeHint {
+  color: var(--muted);
+  font-size: 8px;
+}
+
+.panel {
+  position: fixed;
+  z-index: 30;
+  top: 50%;
+  left: 50%;
+  width: min(820px, calc(100vw - 48px));
+  min-height: min(600px, calc(100dvh - 140px));
+  translate: -50% -50%;
+  color: var(--foreground);
+}
+
+.asciiFrame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+  color: var(--muted);
+  font: 500 clamp(9px, 1.18vw, 14px) / 1 var(--font-mono), monospace;
+  pointer-events: none;
+  white-space: pre;
+}
+
+.asciiFrame span:first-child,
+.asciiFrame span:last-child {
+  color: var(--accent);
+}
+
+.panelContent {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: min(600px, calc(100dvh - 140px));
+  padding: 34px 38px 32px;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 23px;
+}
+
+.panelTitle {
+  margin: 0 0 7px;
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.panelCopy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.closeButton {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 176, 0, 0.34);
+  border-radius: 4px;
+  background: rgba(10, 10, 10, 0.82);
+  color: var(--accent);
+  cursor: none;
+}
+
+.closeButton:focus-visible,
+.nodeLabel:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.sketch {
+  width: 100%;
+  min-height: 380px;
+  border: 1px solid rgba(232, 232, 232, 0.08);
+  background: #050505;
+}
+
+.escapeHint {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: right;
+}
+
+.meta {
+  position: fixed;
+  right: 28px;
+  bottom: 24px;
+  z-index: 20;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cursor {
+  position: fixed;
+  z-index: 50;
+  top: -10px;
+  left: -5px;
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.72;
+  text-shadow: 0 0 18px rgba(255, 176, 0, 0.48);
+}
+
+@media (max-width: 720px) {
+  .shell {
+    cursor: auto;
+  }
+
+  .cursor {
+    display: none;
+  }
+
+  .header {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+  }
+
+  .nodeLabel {
+    width: 150px;
+    font-size: 10px;
+  }
+
+  .panel {
+    width: calc(100vw - 28px);
+    min-height: calc(100dvh - 110px);
+  }
+
+  .panelContent {
+    min-height: calc(100dvh - 110px);
+    padding: 30px 24px 28px;
+  }
+
+  .sketch {
+    min-height: 320px;
+  }
+
+  .meta {
+    right: 18px;
+    bottom: 18px;
+  }
+}
